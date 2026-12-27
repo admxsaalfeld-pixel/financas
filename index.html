@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finanças</title>
+<meta name="theme-color" content="#0f2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+const APP='https://claude.ai/artifact/WWtSdJTnNTLueRxi1q4hQu';
+const inApp=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone||new URLSearchParams(location.search).has('app');
+if(inApp)location.replace(APP);
+</script>
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0f2a4a,#1e40af);color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+main{padding:28px;max-width:420px}img{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+h1{font-size:30px;margin:16px 0 6px}p{color:#bfdbfe;margin:0 0 22px}
+button,a.b{display:block;width:100%;box-sizing:border-box;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:700;margin:10px 0;cursor:pointer;text-decoration:none}
+button{background:#fff;color:#0f2a4a}a.b{background:rgba(255,255,255,.14);color:#fff}
+small{display:block;color:#bfdbfe;margin-top:14px;font-size:13.5px}
+</style></head><body><main>
+<img src="icon-512.png" alt="">
+<h1>Finanças</h1>
+<p>Instale para ter o app na lista de apps do celular.</p>
+<button id="ins" hidden>Instalar app</button>
+<div id="dica" hidden><small>No Chrome, toque nos <b>⋮</b> (canto de cima) › <b>Instalar app</b> (ou “Adicionar à tela inicial” › Instalar).</small></div>
+<a class="b" href="https://claude.ai/artifact/WWtSdJTnNTLueRxi1q4hQu">Abrir agora</a>
+</main>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ev=null;const b=document.getElementById('ins'),d=document.getElementById('dica');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false;d.hidden=true});
+setTimeout(()=>{if(!ev)d.hidden=false},1500);
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+addEventListener('appinstalled',()=>{b.hidden=true;d.hidden=false;d.innerHTML='<small>✓ Instalado! Abra o <b>Finanças</b> pela lista de apps.</small>'});
+</script>
+</body></html>
